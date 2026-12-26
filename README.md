@@ -1,4 +1,26 @@
-# Viz
+# Select
+
+Select is a modified, security-hardened fork of [Viz](https://github.com/alienator88/Viz) by Alin Lupascu, based on version 2.3.3. It is not affiliated with the original project. The original README follows this section.
+
+### What changed
+
+- **Post-processing:** captured text reaches the shell through an environment variable, so a QR code or on-screen text can no longer run commands. `[ocr]` is already quoted: do not put it inside single quotes, and do not pass it to `eval` or `sh -c`.
+- **No self-updater:** the original downloads and installs releases without checking their signature. It was removed together with the AlinFoundation dependency. Select itself makes no network requests.
+- **History:** stored on this Mac only, readable by your account only, with a retention setting. iCloud sync was removed. The original app's history is copied on first launch, and its file is left in place. The history is not encrypted.
+- **Capture:** screenshots no longer go through the clipboard, and cancelling a capture no longer reads an older image.
+- **Links in History:** only plain `http` and `https` addresses can be opened, and the full address is shown on hover.
+- **Menu bar:** new icon, and a panel that opens reliably on click.
+- **Default shortcuts:** Control-Option plus the first five keys of the number row (`@ & é " '` on a French AZERTY keyboard).
+
+### Build and check
+
+Open `Select.xcodeproj` in Xcode and run the `Select Release` scheme. The app is built as `Select.app`. The app is signed for local use only, so macOS may ask for the screen recording permission again after each build.
+
+Run the checks with `Tests/run.sh`.
+
+---
+
+# Viz (original README)
 
 ### Project Status: On Hold
 > As you may have noticed, development on the app has basically stopped since end of 2025, so I wanted to provide some context.
@@ -42,9 +64,7 @@ Extract text from images, videos, QR codes, barcodes and colors with a simple sn
 - Enable or disable line breaks in the extracted text
 - Append multiple text snippets to the clipboard by enabling Append option in Settings, otherwise it only holds one snippet at a time
 - Saves captures in History and persists app restarts
-- Also saves History to iCloud Drive if enabled
 - Launch at login option
-- Custom auto-updater that pulls latest release notes and binaries from GitHub Releases
 
 
 
@@ -68,10 +88,10 @@ https://github.com/user-attachments/assets/bacbf405-d2e4-496c-b79e-fde000361962
 
 
 ## Requirements
-- MacOS 13.0+ (App uses some newer SwiftUI functions/modifiers which don't work on anything lower than 13.0)
+- macOS 14 or later
 
 
-## Getting Viz
+## Getting the original Viz
 
 <details>
   <summary>Releases</summary>
