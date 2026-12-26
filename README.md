@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="Select/Icon/Select.png" width="128" height="128" alt="Select icon" />
+</p>
+
 # Select
 
 Select is a modified, security-hardened fork of [Viz](https://github.com/alienator88/Viz) by Alin Lupascu, based on version 2.3.3. It is not affiliated with the original project.
